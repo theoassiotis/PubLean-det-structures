@@ -1,0 +1,262 @@
+Tested release commit 5c8351d7c97a416cb5255ef1b4ff1fb39270f54e
+Platform Linux x86_64
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Project build directory absent at start. Only pinned public dependency artifacts were supplied.
+
+Command: LEAN_NUM_THREADS=2 LAKE_NO_CACHE=1 lake build
+Exit status: 0
+Build completed successfully (3484 jobs).
+Production modules freshly built: 229
+Warnings: 7
+warning: DetStructures/Path/Continuous.lean:67:2: Try this:
+warning: DetStructures/Path/Continuous.lean:78:0: automatically included section variable(s) unused in theorem `DetStructures.Path.timeState_survival_iff`:
+warning: DetStructures/Path/Continuous.lean:96:46: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: DetStructures/Path/Survival.lean:67:2: Try this:
+warning: DetStructures/Path/NonCollision.lean:67:2: Try this:
+warning: DetStructures/ArrayPath/Finite.lean:42:4: Try this:
+warning: DetStructures/ArrayPath/Finite.lean:140:4: Try this:
+
+Command: python3 -B verification/check.py
+Exit status: 0
+Source snapshot: 267 SHA-256 entries and the manifest checked.
+Lean source contracts: 233, including 229 production modules.
+Local import closure, pinned public packages, seven matched signatures and challenge-only holes checked.
+
+Command: LEAN_NUM_THREADS=2 LAKE_NO_CACHE=1 lake build Solution
+Exit status: 0
+Command: lake env lean verification/Check.lean
+Exit status: 0
+Command: python3 -B verification/check.py --axiom-log <statement-check log>
+Exit status: 0
+Axiom policy: 16 declared targets checked.
+
+Production modules freshly built
+DetStructures
+DetStructures.ArrayPath
+DetStructures.ArrayPath.Consequences
+DetStructures.ArrayPath.Consistency
+DetStructures.ArrayPath.Construction
+DetStructures.ArrayPath.Decode
+DetStructures.ArrayPath.Depth
+DetStructures.ArrayPath.Finite
+DetStructures.ArrayPath.Finite.Decode
+DetStructures.ArrayPath.Main
+DetStructures.ArrayPath.RationalDecode
+DetStructures.ArrayPath.Space
+DetStructures.ArrayPath.Uniqueness
+DetStructures.Basic
+DetStructures.Biorthogonal
+DetStructures.Biorthogonal.Contour
+DetStructures.Biorthogonal.Power
+DetStructures.Biorthogonal.Residue
+DetStructures.BiorthogonalSpan
+DetStructures.BirthContour
+DetStructures.BirthDuality
+DetStructures.Contour.Kernel
+DetStructures.Contour.Poles
+DetStructures.Contour.Series
+DetStructures.Convolutions
+DetStructures.Convolutions.Bounds
+DetStructures.Convolutions.Core
+DetStructures.Convolutions.Deformation
+DetStructures.Convolutions.Endpoints
+DetStructures.Convolutions.IteratedPropagation
+DetStructures.Convolutions.Propagation
+DetStructures.Convolutions.Spatial
+DetStructures.Convolutions.Tail
+DetStructures.Convolutions.Virtual
+DetStructures.Correlations
+DetStructures.Correlations.Cutoff
+DetStructures.Correlations.FromCutoff
+DetStructures.Correlations.Limit
+DetStructures.Correlations.Restriction
+DetStructures.Correlations.Series
+DetStructures.CountableEnsemble
+DetStructures.CountableEnsemble.Bounds
+DetStructures.CountableEnsemble.Gram
+DetStructures.CountableEnsemble.KernelLimit
+DetStructures.CountableEnsemble.KernelLimit.Convergence
+DetStructures.CountableEnsemble.KernelLimit.Expansion
+DetStructures.CountableEnsemble.KernelLimit.Gauge
+DetStructures.CountableEnsemble.KernelLimit.ModelEntries
+DetStructures.CountableEnsemble.KernelLimit.Resolvent
+DetStructures.CountableEnsemble.KernelLimit.SpatialMatrix
+DetStructures.CountableEnsemble.Propagation
+DetStructures.CountableEnsemble.VirtualGram
+DetStructures.DeterminantalDensity
+DetStructures.DeterminantalDensity.FiniteModel
+DetStructures.DeterminantalDensity.FiniteModel.Chains
+DetStructures.DeterminantalDensity.FiniteModel.Core
+DetStructures.DeterminantalDensity.FiniteModel.Correlations
+DetStructures.DeterminantalDensity.FiniteModel.Events
+DetStructures.DeterminantalDensity.Links
+DetStructures.DeterminantalDensity.Top
+DetStructures.DoobTransform
+DetStructures.EynardMehta
+DetStructures.EynardMehta.BlockHistory
+DetStructures.EynardMehta.BlockTransfer
+DetStructures.EynardMehta.Bordered
+DetStructures.EynardMehta.Coefficients
+DetStructures.EynardMehta.Correlations
+DetStructures.EynardMehta.ExtendedKernel
+DetStructures.EynardMehta.FiniteBiorthogonal
+DetStructures.EynardMehta.FinitePointProcess
+DetStructures.EynardMehta.GenericCauchyBinet
+DetStructures.EynardMehta.PrincipalMinors
+DetStructures.EynardMehta.TestPoints
+DetStructures.EynardMehta.VirtualChain
+DetStructures.EynardMehta.VirtualCorrelations
+DetStructures.EynardMehta.VirtualFredholm
+DetStructures.EynardMehta.VirtualGenerating
+DetStructures.Foundations
+DetStructures.Gibbs
+DetStructures.Gibbs.Density
+DetStructures.Gibbs.Inverse
+DetStructures.Gibbs.Stack
+DetStructures.Gibbs.Support
+DetStructures.Gibbs.Tower
+DetStructures.Graph
+DetStructures.Harmonic
+DetStructures.HarmonicSemigroup
+DetStructures.HarmonicSemigroup.Discrete
+DetStructures.HarmonicSemigroup.Generator
+DetStructures.IntegerGraph
+DetStructures.Intertwining
+DetStructures.Intertwining.CDF
+DetStructures.Intertwining.CauchyBinet
+DetStructures.Intertwining.Indicators
+DetStructures.Intertwining.IntegerPlancherel
+DetStructures.KarlinMcGregor
+DetStructures.KarlinMcGregor.CauchyBinet
+DetStructures.KarlinMcGregor.Delta
+DetStructures.KarlinMcGregor.FiniteSemigroup
+DetStructures.KarlinMcGregor.Generator
+DetStructures.KarlinMcGregor.MinorSemigroup
+DetStructures.KarlinMcGregor.Scan
+DetStructures.KarlinMcGregor.Semigroup
+DetStructures.KarlinMcGregor.Truncation
+DetStructures.KernelAssembly
+DetStructures.KernelAssembly.Algebra
+DetStructures.KernelAssembly.Contours
+DetStructures.KernelAssembly.FiniteSum
+DetStructures.Main
+DetStructures.Main.CanonicalLaw
+DetStructures.Main.Zero
+DetStructures.MarkovFunctions
+DetStructures.MarkovFunctions.Evolution
+DetStructures.MarkovFunctions.Lumping
+DetStructures.MarkovFunctions.Path
+DetStructures.MarkovFunctions.Projection
+DetStructures.Multilevel.ArrayGenerator
+DetStructures.Multilevel.ArrayGenerator.Base
+DetStructures.Multilevel.ArrayGenerator.Clocks
+DetStructures.Multilevel.ArrayGenerator.Fibre
+DetStructures.Multilevel.ArrayGenerator.Induction
+DetStructures.Multilevel.ArrayGenerator.Lift
+DetStructures.Multilevel.ArrayTruncation
+DetStructures.Multilevel.Evolution
+DetStructures.Multilevel.Evolution.Prefix
+DetStructures.Multilevel.Evolution.Support
+DetStructures.Multilevel.Fibre
+DetStructures.Multilevel.FiniteArray
+DetStructures.Multilevel.FiniteArray.Geometry
+DetStructures.Multilevel.FiniteIntertwining
+DetStructures.Multilevel.GeneratorLift
+DetStructures.Multilevel.InitialPrefix
+DetStructures.Multilevel.InitialPrefix.Raw
+DetStructures.Multilevel.InitialPrefix.Tower
+DetStructures.Multilevel.Proposition222
+DetStructures.Multilevel.SemigroupIntertwining
+DetStructures.Multilevel.StackDynamics
+DetStructures.Multilevel.StackDynamics.Generator
+DetStructures.Multilevel.StackDynamics.Raw
+DetStructures.Multilevel.StackDynamics.UpperClock
+DetStructures.Multilevel.TwoLevelGenerator
+DetStructures.Packed
+DetStructures.PackedDeterminantalLaw
+DetStructures.PackedLaw
+DetStructures.PackedLaw.Decode
+DetStructures.PackedLaw.Finite
+DetStructures.PackedLaw.Trajectory
+DetStructures.PackedLaw.Uniqueness
+DetStructures.PackedSupport
+DetStructures.Path
+DetStructures.Path.BirthGeometry
+DetStructures.Path.Continuous
+DetStructures.Path.Continuous.FDD
+DetStructures.Path.Continuous.FDD.Algebra
+DetStructures.Path.Discrete
+DetStructures.Path.Discrete.FDD
+DetStructures.Path.Hitting
+DetStructures.Path.IndependentTransitions
+DetStructures.Path.Interpolation
+DetStructures.Path.NonCollision
+DetStructures.Path.PoissonClock
+DetStructures.Path.PoissonClock.Definitions
+DetStructures.Path.PoissonClock.Erlang
+DetStructures.Path.PoissonClock.Erlang.Integral
+DetStructures.Path.PoissonClock.Erlang.Memoryless
+DetStructures.Path.PoissonClock.FDD
+DetStructures.Path.PoissonClock.FDD.Ordered
+DetStructures.Path.PoissonClock.Marginal
+DetStructures.Path.PoissonClock.Probability
+DetStructures.Path.ProcessIndependence
+DetStructures.Path.ProductSemigroup
+DetStructures.Path.Survival
+DetStructures.Patterns
+DetStructures.Plancherel
+DetStructures.Projection
+DetStructures.SpectralAlgebra
+DetStructures.SpectralMoments
+DetStructures.SpectralMoments.Compact
+DetStructures.SpectralMoments.Discrete
+DetStructures.Statements
+DetStructures.TwoLevel.Backward
+DetStructures.TwoLevel.BirthDerivative
+DetStructures.TwoLevel.ClockIdentification
+DetStructures.TwoLevel.CumulativeDerivative
+DetStructures.TwoLevel.Doob
+DetStructures.TwoLevel.Dynamics
+DetStructures.TwoLevel.Dynamics.Boundary
+DetStructures.TwoLevel.Dynamics.Completion
+DetStructures.TwoLevel.Dynamics.Geometry
+DetStructures.TwoLevel.Dynamics.Model
+DetStructures.TwoLevel.FiniteDoob
+DetStructures.TwoLevel.FiniteODE
+DetStructures.TwoLevel.FiniteTruncation
+DetStructures.TwoLevel.Initial
+DetStructures.TwoLevel.InitialDeterminant
+DetStructures.TwoLevel.InitialDeterminant.Entries
+DetStructures.TwoLevel.InitialDeterminant.Geometry
+DetStructures.TwoLevel.InitialDeterminant.Peeling
+DetStructures.TwoLevel.LowerMarginal
+DetStructures.TwoLevel.LowerMarginal.Boundaries
+DetStructures.TwoLevel.LowerMarginal.Columns
+DetStructures.TwoLevel.LowerMarginal.Cutoff
+DetStructures.TwoLevel.Marginals
+DetStructures.TwoLevel.Marginals.BlockAlgebra
+DetStructures.TwoLevel.Marginals.FiniteSum
+DetStructures.TwoLevel.Marginals.UpperAlgebra
+DetStructures.TwoLevel.Marginals.UpperColumns
+DetStructures.TwoLevel.Marginals.UpperSummability
+DetStructures.TwoLevel.Support
+DetStructures.TwoLevel.Theorem220
+DetStructures.TwoLevel.UpperMarginal
+DetStructures.TwoLevel.UpperProcess
+DetStructures.TwoLevel.Zero
+DetStructures.Uniformization
+DetStructures.Uniformization.Admissibility
+DetStructures.Uniformization.BirthTruncation
+DetStructures.Uniformization.BoundsIndependence
+DetStructures.Uniformization.FiniteDynamics
+DetStructures.Uniformization.FiniteTruncation
+DetStructures.Uniformization.Generator
+DetStructures.Uniformization.Lumping
+DetStructures.Uniformization.ProjectionConsistency
+DetStructures.Uniformization.Semigroup
+DetStructures.VirtualBasisGauge
+DetStructures.VirtualBasisGauge.Coefficients
+DetStructures.VirtualBasisGauge.Conversion
+DetStructures.VirtualBasisGauge.Independence
+DetStructures.VirtualBasisGauge.Matrix
+DetStructures.VirtualBasisGauge.Pairing

@@ -21,4 +21,22 @@ Comparator and build excerpts retain the reported verdicts and relevant diagnost
 
 ## Source package checks
 
-The source snapshot checks confirm the package inventory and hashes, Lean token contracts, local import closure, public dependency pins, agreement of the seven challenge and solution signatures with their statement ledger, and challenge-only placement of proof placeholders. Documentation references and the archive inventory were checked separately. The new exact-type consumer elaborated against existing pinned production and solution objects. It reported only the three permitted axioms for all 16 exports it checks. This check exercised the consumer against those compiled imports. [Consumer output](verification/evidence/cached-statement-check.txt) The historical results above provide verification evidence for the mathematical snapshot. This package has no fresh clean-build or Comparator verdict of its own. [Reproduction commands](VERIFICATION.md)
+The source snapshot checks confirm the package inventory and hashes, Lean token contracts, local import closure, public dependency pins, agreement of the seven challenge and solution signatures with their statement ledger, and challenge-only placement of proof placeholders. Documentation references and the archive inventory were checked separately. The historical exact-type consumer elaborated against existing pinned production and solution objects. It reported only the three permitted axioms for all 16 exports it checks. This check exercised the consumer against those compiled imports. [Consumer output](verification/evidence/cached-statement-check.txt)
+
+[Reproduction commands](VERIFICATION.md)
+
+## Clean release build
+
+On 10 December 2026 a fresh checkout of release commit `5c8351d7c97a416cb5255ef1b4ff1fb39270f54e` built successfully on Linux x86-64 with Lean 4.35.0 (release commit `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`). Lake used the nine pinned public dependencies. Their source revisions and origins were checked, and only their compiled dependency artifacts were reused. The project started with an empty build directory and rebuilt all 229 production modules. The build completed 3484 Lake jobs with exit status 0 and 7 production warnings.
+
+```sh
+lean --version
+LEAN_NUM_THREADS=2 LAKE_NO_CACHE=1 lake build
+python3 -B verification/check.py
+LEAN_NUM_THREADS=2 LAKE_NO_CACHE=1 lake build Solution
+lake env lean verification/Check.lean
+```
+
+The static snapshot check and separate compilation of the Solution module passed. The exact-type consumer then elaborated against the freshly built release objects, and the axiom allowlist check passed for all 16 declarations it checks. The final documentation commit adds these records to the tested source. [Build evidence](verification/evidence/clean-build.txt) · [Fresh statement and axiom output](verification/evidence/clean-statement-check.txt)
+
+The build and consumer establish compilation and the stated axiom closures. Correspondence with the paper is documented separately. The Comparator and kernel replay evidence above describes the historical runs. [Correspondence](CORRESPONDENCE.md)
