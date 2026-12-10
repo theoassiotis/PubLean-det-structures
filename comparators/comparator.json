@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DetComparator.theorem17",
+    "DetComparator.theorem220",
+    "DetComparator.proposition222",
+    "DetComparator.proposition226",
+    "DetComparator.integerGraph",
+    "DetComparator.infiniteArrayProcess",
+    "DetComparator.packedPathCorrelations"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

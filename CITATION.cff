@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the mathematical paper when using this formalisation."
+type: software
+license: Apache-2.0
+title: "Determinantal structures in space inhomogeneous dynamics on interlacing arrays: Lean formalisation"
+authors:
+  - family-names: Assiotis
+    given-names: Theodoros
+preferred-citation:
+  type: article
+  title: "Determinantal structures in space inhomogeneous dynamics on interlacing arrays"
+  authors:
+    - family-names: Assiotis
+      given-names: Theodoros
+  year: 2020
+  url: "https://arxiv.org/abs/1910.09500v3"

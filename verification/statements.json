@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "statements": [
+    {
+      "paper": "Theorem 1.7, (4)–(6)",
+      "declaration": "DetComparator.theorem17",
+      "production_provider": "DetStructures.theorem17",
+      "signature": "theorem theorem17 :\n  ∀ E : Environment, ∀ t : ℝ, 0 ≤ t →\n    (∃! μ : Measure InfiniteState, PackedLaw E t μ) ∧\n    ∀ μ : Measure InfiniteState, PackedLaw E t μ →\n      ∀ R r : ℝ, GoodContours E R r → Correlations μ (kernel E t R r)",
+      "signature_token_sha256": "c287fe0ad4991eb1aeba55af56fe202e258c1f8a9a07427988f191775ce54842",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "paper": "Theorem 2.20, (25)",
+      "declaration": "DetComparator.theorem220",
+      "production_provider": "DetStructures.theorem220",
+      "signature": "theorem theorem220 :\n  ∀ E : Environment, ∀ n : ℕ, 0 < n →\n    StochasticSemigroup (doobTwo E n) ∧\n    StochasticSemigroup (chamberKM E (n + 1)) ∧\n    ∀ μ : PMF (W (n + 1)),\n      CountingProbability (twoInitial E μ) ∧\n      (∀ (m : ℕ) (times : Fin (m + 1) → ℝ),\n        (∀ j, 0 ≤ times j) → Monotone times →\n        ∀ x : Fin (m + 1) → W (n + 1),\n          (∑' q : Fin (m + 1) → TwoLevel n,\n            if (fun j => (q j).val.2) = x then fdd (doobTwo E n) (twoInitial E μ) times q\n            else 0) =\n          fdd (chamberKM E (n + 1)) (fun y => (μ y).toReal) times x) ∧\n      (∀ t, 0 ≤ t → ∀ q : TwoLevel n,\n        (∑' q₀, twoInitial E μ q₀ * doobTwo E n t q₀ q) =\n          (∑' x₀ : W (n + 1), (μ x₀).toReal *\n            doobKM E (n + 1) t x₀.val (upperRow q)) *\n            doobLink E (upperRow q) (lowerRow q))",
+      "signature_token_sha256": "5ea730711d3ebdbd2f317f3dbf1b78eb64d9eb1edf87d7182cb74d9548ab923a",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "paper": "Proposition 2.22, (26)–(27)",
+      "declaration": "DetComparator.proposition222",
+      "production_provider": "DetStructures.proposition222",
+      "signature": "theorem proposition222 :\n  ∀ E : Environment, ∀ N : ℕ, ∀ μ : PMF (W (N + 1)),\n    CountingProbability (gibbs E N (rowDensity μ)) ∧\n    (∀ k : Fin (N + 1), StochasticSemigroup (chamberKM E (k.val + 1))) ∧\n    (∀ t, 0 ≤ t → ∀ a : State (N + 1),\n      (∑' a₀, gibbs E N (rowDensity μ) a₀ * pushBlock E (N + 1) t a₀ a) =\n        gibbs E N (evolveTop E μ t) a) ∧\n    (∀ (k : Fin (N + 1)) (m : ℕ) (times : Fin (m + 1) → ℝ),\n      (∀ j, 0 ≤ times j) → Monotone times →\n      ∀ x : Fin (m + 1) → W (k.val + 1),\n        (∑' a : Fin (m + 1) → State (N + 1),\n          if (fun j => row (a j) k.val) = (fun j => (x j).val) then\n            fdd (pushBlock E (N + 1)) (gibbs E N (rowDensity μ)) times a else 0) =\n          fdd (chamberKM E (k.val + 1)) (fun y => initialRow E N μ k y.val) times x)",
+      "signature_token_sha256": "7148416b0f625db7cbc1ff472c429ab3042cb426e2543431ee238b61c80fdee4",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "paper": "Proposition 2.26",
+      "declaration": "DetComparator.proposition226",
+      "production_provider": "DetStructures.proposition226",
+      "signature": "theorem proposition226 :\n  ∀ E : Environment, ∀ t : ℝ, 0 ≤ t →\n    (∀ n : ℕ, 0 < n → CountingProbability\n      (fun y : W n => doobKM E n t (fun i => i.val) y.val)) ∧\n    ∀ n : ℕ, 0 < n → ∀ y : W n,\n      (∑' x : W (n + 1),\n        doobKM E (n + 1) t (fun i => i.val) x.val * doobLink E x.val y.val) =\n      doobKM E n t (fun i => i.val) y.val",
+      "signature_token_sha256": "ed4ab3cfb24cbae652d1fc6a0bce3e82c9455b1d76000c6b50a0b2ba9bbf1833",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "paper": "Definition 2.25, (28) and Proposition 2.26",
+      "declaration": "DetComparator.integerGraph",
+      "production_provider": "DetStructures.integerGraph",
+      "signature": "theorem integerGraph :\n  ∀ E : Environment, ∀ rateExt : ℤ → ℝ,\n    (∀ z, 0 < rateExt z) → (∀ x : ℕ, rateExt (x : ℤ) = E.rate x) →\n    (∀ n : ℕ, ∀ x : IntegerW (n + 1),\n      CountingProbability (fun y : IntegerW n => integerDoobLink rateExt x.val y.val)) ∧\n    (∀ n : ℕ, ∀ x : W n,\n      integerDimension rateExt n (embedRow x.val) = h E n x.val) ∧\n    (∀ n : ℕ, ∀ x : W (n + 1), ∀ y : IntegerW n,\n      integerDoobLink rateExt (embedRow x.val) y.val =\n        if PositiveIntegerRow y.val then doobLink E x.val (natRow y.val) else 0) ∧\n    (∀ t : ℝ, 0 ≤ t → ∀ n : ℕ, 0 < n →\n      CountingProbability (integerPlancherel E n t) ∧\n      ∀ y : IntegerW n,\n        (∑' x : IntegerW (n + 1),\n          integerPlancherel E (n + 1) t x * integerDoobLink rateExt x.val y.val) =\n        integerPlancherel E n t y)",
+      "signature_token_sha256": "0e2333bfd031c6b6f6b4f6ea11616ae4f9a4ef39b2350219deb2fd0bb4038831",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "paper": "§1.2",
+      "declaration": "DetComparator.infiniteArrayProcess",
+      "production_provider": "DetStructures.ArrayPath.infiniteArrayProcess",
+      "signature": "theorem infiniteArrayProcess :\n  ∀ (E : Environment) (ρ : (N : ℕ) → PMF (State N)),\n    (∀ N : ℕ, (ρ (N + 1)).map (project N) = ρ N) →\n    (∀ (N : ℕ) (a : State N), ρ N a ≠ 0 → Admissible a) →\n      ∃! μ : Measure Space, (IsProbabilityMeasure μ ∧\n        ∀ (N m : ℕ) (times : Fin (m + 1) → ℝ≥0), Monotone times →\n          ∀ a : Fin (m + 1) → State N,\n            μ {ω | (fun j => restrict N (eval (times j) ω)) = a} =\n              ENNReal.ofReal (fdd (pushBlock E N) (fun b => (ρ N b).toReal)\n                (fun j => (times j : ℝ)) a))",
+      "signature_token_sha256": "85a1d773475c7e492166d3e3ad352e706d660cd2d33289a702a74271a92af2b5",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "paper": "§1.2 and Theorem 1.7",
+      "declaration": "DetComparator.packedPathCorrelations",
+      "production_provider": "DetStructures.ArrayPath.processLaw_packed_correlations",
+      "signature": "theorem packedPathCorrelations :\n  ∀ E : Environment,\n    (∃! μ : Measure Space, ProcessLaw E (fun N => PMF.pure (packed N)) μ) ∧\n    ∀ μ : Measure Space,\n    ProcessLaw E (fun N => PMF.pure (packed N)) μ →\n    ∀ (t : ℝ), 0 ≤ t → ∀ R r : ℝ, GoodContours E R r →\n      (IsProbabilityMeasure (μ.map (eval t)) ∧ ∀ (N : ℕ) (a : State N),\n        (μ.map (eval t)) (restrict N ⁻¹' {a}) =\n          ENNReal.ofReal (pushBlock E N t (packed N) a)) ∧\n      ∀ (k : ℕ), 0 < k → ∀ z : Fin k → Point, Function.Injective z →\n        (((μ.map (eval t)) {a | ∀ i, Occupied a (z i)}).toReal : ℂ) =\n          Matrix.det (fun i j => kernel E t R r (z i) (z j))",
+      "signature_token_sha256": "6a9e9e3fe5ed7fa31f037a7303eb7c4fbfab2a74d33bbc3b023e352986bf4949",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    }
+  ],
+  "axiom_targets": [
+    "DetComparator.theorem17",
+    "DetComparator.theorem220",
+    "DetComparator.proposition222",
+    "DetComparator.proposition226",
+    "DetComparator.integerGraph",
+    "DetComparator.infiniteArrayProcess",
+    "DetComparator.packedPathCorrelations",
+    "DetStructures.theorem17",
+    "DetStructures.theorem220",
+    "DetStructures.proposition222",
+    "DetStructures.proposition226",
+    "DetStructures.integerGraph",
+    "DetStructures.ArrayPath.infiniteArrayProcess",
+    "DetStructures.ArrayPath.processLaw_packed_correlations",
+    "DetStructures.ArrayPath.packedProcess_correlations",
+    "DetStructures.ArrayPath.processMeasure_finitePathLaw"
+  ],
+  "defining_sources": [
+    "DetStructures/Basic.lean",
+    "DetStructures/Statements.lean",
+    "DetStructures/Graph.lean",
+    "DetStructures/ArrayPath/Space.lean"
+  ]
+}

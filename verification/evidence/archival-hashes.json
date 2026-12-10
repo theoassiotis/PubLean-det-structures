@@ -1,0 +1,13 @@
+{
+  "algorithm": "SHA-256",
+  "archived_logs": {
+    "comparator": "34e730cb45a0e5db4263d789bad3956709fe41892b432cbc743839e3ede04b57",
+    "paranoid": "75b2935055e531b3fc3d04376486e7c510f4a3f6c3f31ad0cc097fb0fae23a57",
+    "native-host": "a5df77bc6f4f12700f3b54f7b29a6f314b0ce1038df7532b44005f4e34291353",
+    "ordinary-build": "37ad3d37b646ddf3a760944a9315f1a11d6e3c250ff4d8bd3afd5077bbbaf604",
+    "axioms": "fedfec0bfca6ddb36d6cb800959c3782e06f35fc923c1eeab17cf930032cedc6",
+    "project-kernel-replay": "7026b9b92bcd531efe2b7e5f63a1322212e9c856f25fdac55baa6d7e6296d27a",
+    "production-axioms": "93188ebc3a9fdd379ee6293827a3f9ffb412950c3c107ce95a47a0fc97d23760",
+    "runtime-negative-controls": "c4944d79b5150216e792918f9bb0464f7202f90d6bf4d560828534c9068849af"
+  }
+}

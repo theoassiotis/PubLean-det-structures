@@ -1,0 +1,7 @@
+check	exit
+comparator	0
+paranoid	0
+native-host	1
+ordinary-build	0
+axioms	0
+project-kernel-replay	0

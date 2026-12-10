@@ -1,0 +1,8 @@
+warning: DetStructures/Path/Continuous.lean:67:2: Try this:
+warning: DetStructures/Path/Continuous.lean:78:0: automatically included section variable(s) unused in theorem `DetStructures.Path.timeState_survival_iff`:
+warning: DetStructures/Path/Continuous.lean:96:46: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: DetStructures/Path/Survival.lean:67:2: Try this:
+warning: DetStructures/Path/NonCollision.lean:67:2: Try this:
+warning: DetStructures/ArrayPath/Finite.lean:42:4: Try this:
+warning: DetStructures/ArrayPath/Finite.lean:140:4: Try this:
+Build completed successfully (3484 jobs).

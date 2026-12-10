@@ -1,0 +1,5 @@
+Historical toy checks of the Comparator runtime
+error: Challenge and solution theorem statement do not match: 'sandbox_smoke'
+mismatch_status=1
+error: Illegal axiom detected: 'forbidden'
+forbidden_axiom_status=1
